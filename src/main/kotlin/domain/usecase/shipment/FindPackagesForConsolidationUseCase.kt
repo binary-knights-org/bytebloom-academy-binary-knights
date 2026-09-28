@@ -7,8 +7,8 @@ class FindPackagesForConsolidationUseCase(
     private val packageRepository: PackageRepository
 ) {
 
-    operator fun invoke(): List<List<Package>> {
-        return packageRepository.getAllPackages()
+    suspend operator fun invoke(): List<List<Package>> {
+        return packageRepository.getAll()
             .groupBy { it.originHub.id to it.destinationHub.id }
             .values.filter { it.size >= MIN_PACKAGES_FOR_CONSOLIDATION }
     }

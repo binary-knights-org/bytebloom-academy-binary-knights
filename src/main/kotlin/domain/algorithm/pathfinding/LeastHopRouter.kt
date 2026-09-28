@@ -10,13 +10,13 @@ class LeastHopRouter(
     var visitedWarehouseCount: Int = 0
         private set
 
-    override fun findShortestPath(
+    override suspend fun findShortestPath(
         origin: Warehouse,
         destination: Warehouse
     ): List<Warehouse>? {
         visitedWarehouseCount = 0
 
-        val allWarehouses = warehouseRepository.getAllWarehouses()
+        val allWarehouses = warehouseRepository.getAll()
         val warehousesById = allWarehouses.associateBy { it.id }
 
         val actualOrigin = warehousesById[origin.id]
