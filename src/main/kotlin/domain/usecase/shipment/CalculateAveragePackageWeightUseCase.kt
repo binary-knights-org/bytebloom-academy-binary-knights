@@ -7,9 +7,9 @@ private const val DEFAULT_AVERAGE_WEIGHT = 0.0
 class CalculateAveragePackageWeightUseCase (
     private val warehouseRepository: WarehouseRepository
 ){
-    operator fun invoke(): Double{
+   suspend operator fun invoke(): Double{
        val allPackage = warehouseRepository
-            .getAllWarehouses()
+            .getAll()
             .flatMap { it.cargoQueue }
        val totalWeight =  allPackage.sumOf { it.weight }
        val packageCount = allPackage.size

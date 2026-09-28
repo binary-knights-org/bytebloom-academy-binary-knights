@@ -9,8 +9,8 @@ class GetOverloadedWarehousesUseCase(
     private val getWarehouseLoadFactorUseCase: GetWarehouseLoadFactorUseCase,
     private val warehouseRepository: WarehouseRepository
 ) {
-    operator fun invoke(): List<Warehouse> {
-        return warehouseRepository.getAllWarehouses()
+    suspend  operator fun invoke(): List<Warehouse> {
+        return warehouseRepository.getAll()
             .filter { getWarehouseLoadFactorUseCase(it.id) > OVERLOAD_THRESHOLD }
     }
 }

@@ -7,8 +7,8 @@ import domain.repository.VehicleRepository
 class SuggestBestVehicleForPackageUseCase(
     private val vehicleRepository: VehicleRepository
 ) {
-    operator fun invoke(pkg: Package): Vehicle? {
-        return vehicleRepository.getAllVehicles()
+    suspend operator fun invoke(pkg: Package): Vehicle? {
+        return vehicleRepository.getAll()
             .filter { vehicle -> hasSufficientRemainingCapacity(vehicle, pkg) }
             .minByOrNull { it.costPerKm }
     }
