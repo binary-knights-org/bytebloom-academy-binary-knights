@@ -1,4 +1,3 @@
-
 package ui.cli
 
 import domain.model.telemetry.FleetTrackingCriteria
