@@ -1,52 +1,67 @@
+
 package ui
 
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
-import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import ui.cli.AsyncCliShell
 import ui.cli.PackageClassificationCli
-import ui.cli.RoutingCli
-import ui.cli.TelemetryCli
+import ui.cli.SearchCli
+import domain.repository.WarehouseRepository
+import domain.usecase.routing.FindOptimalPathUseCase
+import domain.usecase.telemetry.TrackActiveFleetUseCase
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
 
 class AsyncCliShellTest {
 
-    private val routingCli = mockk<RoutingCli>(relaxed = true)
-    private val telemetryCli = mockk<TelemetryCli>(relaxed = true)
-    private val packageClassificationCli = mockk<PackageClassificationCli>(
-        relaxed = true
-    )
+    private val warehouseRepository =
+        mockk<WarehouseRepository>(relaxed = true)
+
+    private val findOptimalPathUseCase =
+        mockk<FindOptimalPathUseCase>(relaxed = true)
+
+    private val trackActiveFleetUseCase =
+        mockk<TrackActiveFleetUseCase>(relaxed = true)
+
+    private val packageClassificationCli =
+        mockk<PackageClassificationCli>(relaxed = true)
+
+    private val searchCli =
+        mockk<SearchCli>(relaxed = true)
 
     private val shell = AsyncCliShell(
-        routingCli = routingCli,
-        telemetryCli = telemetryCli,
-        packageClassificationCli = packageClassificationCli
+        warehouseRepository = warehouseRepository,
+        findOptimalPathUseCase = findOptimalPathUseCase,
+        trackActiveFleetUseCase = trackActiveFleetUseCase,
+        packageClassificationCli = packageClassificationCli,
+        searchCli = searchCli
     )
 
     @Test
     fun `should exit when option zero is selected`() = runTest {
         val output = captureOutput("0\n")
 
-        assertEquals(true, output.contains("Goodbye!"))
+        assertTrue(output.contains("Goodbye!"))
     }
 
     @Test
     fun `should exit when input ends`() = runTest {
         val output = captureOutput("")
 
-        assertEquals(true, output.contains("Goodbye!"))
+        assertTrue(output.contains("Goodbye!"))
     }
 
     @Test
     fun `should report invalid menu option`() = runTest {
         val output = captureOutput("9\n0\n")
 
-        assertEquals(
-            true,
-            output.contains("Invalid option. Please choose 0, 1, 2, or 3.")
+        assertTrue(
+            output.contains(
+                "Invalid option. Please choose 0, 1, 2, 3, or 4."
+            )
         )
     }
 
