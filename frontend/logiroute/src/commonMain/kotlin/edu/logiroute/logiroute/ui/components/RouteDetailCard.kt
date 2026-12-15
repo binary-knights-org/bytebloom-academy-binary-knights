@@ -59,7 +59,7 @@ fun RouteDetailCard(
                 )
 
                 BasicText(
-                    text = "?",
+                    text = "→",
                     modifier = Modifier.padding(horizontal = spaceSm),
                     style = TextStyle(
                         color = SapphireSky,

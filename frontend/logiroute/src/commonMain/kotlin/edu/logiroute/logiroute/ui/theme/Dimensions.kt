@@ -14,6 +14,11 @@ val borderWidth = 1.dp
 
 val capacityBarHeight = spaceMd
 val capacityPercentageMinWidth = 40.dp
+val fleetCardMinWidth = 280.dp
+val operationalOverviewHeight = 500.dp
+val wideLayoutBreakpoint = 840.dp
+val operationalOverviewPreviewHeight = 800.dp
+
 val fontSizeXs = 10.sp
 
 

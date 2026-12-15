@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
     val CyberSprout = Color(0xFF73D7B5)
     val InkBlack = Color(0xFF121921)
     val ErrorRed = Color(0xFFFFB4AB)
+    val OnError = Color(0xFFFFFFFF)
     val LightGreen = Color(0xFF92DE79)
     val Border = Color(0xFF40454E)
     val TextDisabled = Color(0xFF606060)
