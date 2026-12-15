@@ -8,9 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import edu.logiroute.logiroute.ui.components.PackagePriorityBadge
-import edu.logiroute.logiroute.ui.components.WarehouseSummaryCard
-import edu.logiroute.logiroute.ui.preview.PackagePreviewData
+import domain.model.Route
+import edu.logiroute.logiroute.ui.components.RouteDetailCard
+import edu.logiroute.logiroute.ui.components.VehicleDetailCard
+import edu.logiroute.logiroute.ui.preview.VehiclePreviewData
 import edu.logiroute.logiroute.ui.preview.WarehousePreviewData
 import edu.logiroute.logiroute.ui.theme.JetBlack
 import edu.logiroute.logiroute.ui.theme.spaceLg
@@ -18,6 +19,14 @@ import edu.logiroute.logiroute.ui.theme.spaceSm
 
 @Composable
 fun App() {
+    val sampleRoute = Route(
+        id = "RT-LONG",
+        distanceKm = 2_450.0,
+        typicalDelayMin = 135,
+        originHub = WarehousePreviewData.longNameOriginWarehouse,
+        destinationHub = WarehousePreviewData.longNameDestinationWarehouse
+    )
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -25,13 +34,14 @@ fun App() {
             .padding(spaceLg),
         verticalArrangement = Arrangement.spacedBy(spaceSm)
     ) {
-        WarehouseSummaryCard(
-            warehouse = WarehousePreviewData.activeWarehouse,
+        VehicleDetailCard(
+            vehicle = VehiclePreviewData.sampleVehicle,
+            currentLoadKg = 8_200.0,
             modifier = Modifier.fillMaxWidth()
         )
 
-        PackagePriorityBadge(
-            packageItem = PackagePreviewData.urgentPriorityPackage,
+        RouteDetailCard(
+            route = sampleRoute,
             modifier = Modifier.fillMaxWidth()
         )
     }
