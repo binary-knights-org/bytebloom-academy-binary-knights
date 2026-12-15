@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Color
     val LightGreen = Color(0xFF92DE79)
     val Border = Color(0xFF40454E)
     val TextDisabled = Color(0xFF606060)
+    val WarningAmber = Color(0xFFDBB859)
     val JetBlack = Color(0xFF0D141C)
     val SapphireSky = Color(0xFF316EBF)
 

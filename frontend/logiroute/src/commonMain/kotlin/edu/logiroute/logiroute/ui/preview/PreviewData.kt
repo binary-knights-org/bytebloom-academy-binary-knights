@@ -10,6 +10,15 @@ object WarehousePreviewData {
     val originWarehouse = Warehouse("WH-001", "HUB-001", RegionalZone.CENTRAL, 37.91, -88.46)
     val destinationWarehouse = Warehouse("WH-096", "HUB-096", RegionalZone.WEST, 34.60, -81.62)
 
+    val longNameOriginWarehouse = Warehouse(
+        "WH-LONG-001", "North American Regional Distribution Center",
+        RegionalZone.NORTH, 44.27, -84.12
+    )
+    val longNameDestinationWarehouse = Warehouse(
+        "WH-LONG-002", "Southern International Freight Consolidation Hub",
+        RegionalZone.SOUTH, 34.60, -81.62
+    )
+
     val activeWarehouse: Warehouse by lazy {
         val warehouse = Warehouse("WH-077", "Hub-077", RegionalZone.NORTH, 44.27, -84.12)
 
@@ -43,6 +52,13 @@ object PackagePreviewData {
         "PKG-000199", 281.07, Priority.LOW,
         WarehousePreviewData.originWarehouse,
         WarehousePreviewData.destinationWarehouse
+    )
+}
+
+object VehiclePreviewData {
+    val sampleVehicle = Vehicle(
+        "TRK-0012", 10000.0, 1.70,
+        WarehousePreviewData.originWarehouse
     )
 }
 
