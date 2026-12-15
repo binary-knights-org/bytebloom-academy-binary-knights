@@ -25,4 +25,3 @@ val fontSizeXs = 10.sp
 
 
 
-
